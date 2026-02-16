@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mind-Blowing Awwwards Hero Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.38/bundled/lenis.min.js"></script>
+    <style>
+      body {
+        min-height: 100vh;
+        background: #1e1b4b;
+        font-family: "Inter", sans-serif;
+        overflow-x: hidden;
+      }
+      .gradient-bg {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        width: 100vw;
+        height: 100vh;
+        background: linear-gradient(
+          120deg,
+          #ffb4e6 0%,
+          #b7ffec 35%,
+          #a5b4fc 65%,
+          #6366f1 100%
+        );
+        background-size: 200% 200%;
+        animation: gradientMove 10s ease-in-out infinite alternate;
+      }
+      @keyframes gradientMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 100% 50%;
+        }
+      }
+      .blob {
+        position: fixed;
+        z-index: -1;
+        filter: blur(60px);
+        opacity: 0.5;
+        pointer-events: none;
+        transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.7);
+        box-shadow: 0 8px 32px rgba(99, 102, 241, 0.13);
+        border-radius: 2.5rem;
+        backdrop-filter: blur(20px);
+        border: 2px solid rgba(255, 255, 255, 0.25);
+      }
+      .dopamine-btn {
+        background: linear-gradient(90deg, #ffb4e6 0%, #b7ffec 100%);
+        color: #3b0764;
+        font-weight: 700;
+        border-radius: 2rem;
+        box-shadow: 0 2px 8px rgba(99, 102, 241, 0.08);
+        transition: transform 0.2s, box-shadow 0.2s;
+        padding: 1.2rem 3rem;
+        font-size: 1.35rem;
+        border: none;
+        outline: none;
+      }
+      .dopamine-btn:hover {
+        transform: scale(1.08) translateY(-2px) rotate(-2deg);
+        box-shadow: 0 12px 48px rgba(255, 180, 230, 0.19);
+        background: linear-gradient(90deg, #b7ffec 0%, #ffb4e6 100%);
+        color: #0e1726;
+      }
+      .custom-cursor {
+        pointer-events: none;
+        position: fixed;
+        z-index: 9999;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: rgba(255, 180, 230, 0.5);
+        border: 2px solid #b7ffec;
+        mix-blend-mode: lighten;
+        transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1),
+          background 0.2s;
+        transform: translate(-50%, -50%) scale(1);
+        will-change: transform, background;
+      }
+      .custom-cursor.active {
+        background: rgba(183, 255, 236, 0.7);
+        transform: translate(-50%, -50%) scale(1.6);
+      }
+      .headline-gradient {
+        background: linear-gradient(
+          90deg,
+          #ffb4e6 0%,
+          #b7ffec 40%,
+          #a5b4fc 70%,
+          #6366f1 100%
+        );
+        background-size: 300% 300%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: gradientTextMove 7s ease-in-out infinite alternate;
+      }
+      @keyframes gradientTextMove {
+        0% {
+          background-position: 0% 50%;
+        }
+        100% {
+          background-position: 100% 50%;
+        }
+      }
+      .nav-float {
+        position: fixed;
+        top: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(10px);
+        border-radius: 2rem;
+        box-shadow: 0 2px 16px rgba(99, 102, 241, 0.13);
+        padding: 0.5rem 2rem;
+        display: flex;
+        gap: 2rem;
+        font-weight: 600;
+        font-size: 1.15rem;
+      }
+      .nav-float a {
+        color: #4f46e5;
+        transition: color 0.2s;
+        position: relative;
+      }
+      .nav-float a::after {
+        content: "";
+        display: block;
+        height: 2px;
+        width: 0;
+        background: #ffb4e6;
+        transition: width 0.3s;
+        position: absolute;
+        left: 0;
+        bottom: -2px;
+      }
+      .nav-float a:hover::after {
+        width: 100%;
+      }
+      .nav-float a:hover {
+        color: #e11d48;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Animated Gradient Background & Blobs -->
+    <div class="gradient-bg"></div>
+    <div
+      class="blob"
+      id="blob1"
+      style="
+        top: -120px;
+        left: -80px;
+        width: 520px;
+        height: 520px;
+        background: radial-gradient(
+          circle at 40% 40%,
+          #ffb4e6 0%,
+          transparent 70%
+        );
+      "
+    ></div>
+    <div
+      class="blob"
+      id="blob2"
+      style="
+        bottom: -80px;
+        right: -60px;
+        width: 420px;
+        height: 420px;
+        background: radial-gradient(
+          circle at 60% 60%,
+          #b7ffec 0%,
+          transparent 70%
+        );
+      "
+    ></div>
+    <div class="custom-cursor" id="cursor"></div>
+
+    <!-- Floating Navigation -->
+    <nav class="nav-float">
+      <a href="#hero">Home</a>
+      <a href="#features">Features</a>
+      <a href="#about">About</a>
+      <a href="#cta">Start</a>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      id="hero"
+      class="flex flex-col items-center justify-center min-h-screen pt-36 pb-20 text-center relative"
+    >
+      <div class="glass px-10 py-16 shadow-2xl max-w-3xl w-full fade-in-up">
+        <h1
+          class="text-6xl md:text-8xl font-extrabold mb-6 leading-tight tracking-tight headline-gradient"
+        >
+          Dopamine UI for <span class="inline-block animate-bounce">2025</span>
+        </h1>
+        <p class="text-2xl md:text-3xl text-indigo-900 mb-10 font-medium">
+          Mind-blowing gradients, glass, scroll magic, and playful
+          interactions.<br />
+          <span class="font-bold text-fuchsia-600">Ready to stand out?</span>
+        </p>
+        <button class="dopamine-btn shadow-xl" id="ctaBtn">
+          <i class="fa fa-bolt mr-2"></i>Try Now
+        </button>
+      </div>
+      <!-- Animated grid cards -->
+      <section
+        id="features"
+        class="grid md:grid-cols-3 gap-8 mt-24 max-w-5xl w-full"
+      >
+        <div class="glass p-10 fade-in-up" style="animation-delay: 0.2s">
+          <div class="text-4xl mb-4">🎨</div>
+          <div class="font-bold text-xl mb-2 text-fuchsia-700">
+            Animated Gradients
+          </div>
+          <div class="text-indigo-900 text-base">
+            Multi-stop, moving backgrounds for instant delight.
+          </div>
+        </div>
+        <div class="glass p-10 fade-in-up" style="animation-delay: 0.4s">
+          <div class="text-4xl mb-4">🧊</div>
+          <div class="font-bold text-xl mb-2 text-indigo-700">
+            Glassmorphism
+          </div>
+          <div class="text-indigo-900 text-base">
+            Soft blur, layered cards, and modern UI depth.
+          </div>
+        </div>
+        <div class="glass p-10 fade-in-up" style="animation-delay: 0.6s">
+          <div class="text-4xl mb-4">⚡</div>
+          <div class="font-bold text-xl mb-2 text-teal-700">
+            GSAP Animations
+          </div>
+          <div class="text-indigo-900 text-base">
+            Scroll, entrance, and micro-interactions everywhere.
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="max-w-3xl mx-auto px-4 py-32 text-center">
+      <h2 class="text-5xl font-extrabold mb-8 headline-gradient">
+        Why Settle for Boring?
+      </h2>
+      <p class="text-xl text-indigo-900 mb-6">
+        In 2025, web users crave dopamine hits: color, motion, playfulness, and
+        depth.<br />
+        <span class="font-bold text-fuchsia-700"
+          >This is your invitation to build joy into every pixel.</span
+        >
+      </p>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="flex flex-col items-center justify-center py-32">
+      <div class="glass px-12 py-16 shadow-2xl max-w-xl w-full fade-in-up">
+        <h2 class="text-4xl font-extrabold mb-4 headline-gradient">
+          Ready to Build?
+        </h2>
+        <p class="text-lg text-indigo-900 mb-8">
+          Let’s make your site unforgettable—Awwwards style.
+        </p>
+        <button class="dopamine-btn shadow-xl" id="ctaBtn2">
+          <i class="fa fa-rocket mr-2"></i>Get Started
+        </button>
+      </div>
+    </section>
+
+    <footer class="text-indigo-900 text-center p-6 font-semibold">
+      &copy; 2025 Dopamine UI Demo. Inspired by lovable.dev & Awwwards
+    </footer>
+
+    <script>
+      // GSAP entrance animations
+      document.querySelectorAll(".fade-in-up").forEach((el, i) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0, y: 60 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 1.2,
+            delay: (parseFloat(el.style.animationDelay) || 0) + 0.3,
+            ease: "power3.out",
+          }
+        );
+      });
+
+      // Parallax blobs
+      window.addEventListener("mousemove", (e) => {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        document.getElementById("blob1").style.transform = `translate(${
+          x * 60
+        }px,${y * 40}px)`;
+        document.getElementById("blob2").style.transform = `translate(-${
+          x * 60
+        }px,-${y * 40}px)`;
+      });
+
+      // Custom cursor
+      const cursor = document.getElementById("cursor");
+      window.addEventListener("pointermove", (e) => {
+        cursor.style.left = e.clientX + "px";
+        cursor.style.top = e.clientY + "px";
+      });
+      document.querySelectorAll("button, a").forEach((el) => {
+        el.addEventListener("mouseenter", () => cursor.classList.add("active"));
+        el.addEventListener("mouseleave", () =>
+          cursor.classList.remove("active")
+        );
+      });
+
+      // Smooth scroll (Lenis)
+      const lenis = new Lenis();
+      function raf(time) {
+        lenis.raf(time);
+        requestAnimationFrame(raf);
+      }
+      requestAnimationFrame(raf);
+
+      // Button micro-interaction
+      document.getElementById("ctaBtn").onclick = () => {
+        gsap.to("#ctaBtn", {
+          scale: 1.13,
+          yoyo: true,
+          repeat: 1,
+          duration: 0.12,
+          ease: "power1.inOut",
+        });
+        alert("Imagine a modal or animated transition here!");
+      };
+      document.getElementById("ctaBtn2").onclick = () => {
+        gsap.to("#ctaBtn2", {
+          scale: 1.13,
+          yoyo: true,
+          repeat: 1,
+          duration: 0.12,
+          ease: "power1.inOut",
+        });
+        alert("Let's build your dream site!");
+      };
+
+      // Navigation smooth scroll
+      document.querySelectorAll(".nav-float a").forEach((link) => {
+        link.onclick = (e) => {
+          e.preventDefault();
+          const target = document.querySelector(link.getAttribute("href"));
+          if (target) lenis.scrollTo(target, { offset: -60, duration: 1.1 });
+        };
+      });
+    </script>
+  </body>
+</html>

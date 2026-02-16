@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Spline + Smooth Cursor Follower</title>
+    <style>
+      body,
+      html {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+      }
+      #canvas3d {
+        display: block;
+        width: 100vw;
+        height: 100vh;
+      }
+      #cursor-follower {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: rgba(255, 0, 0, 0.7);
+        pointer-events: none;
+        transform: translate(-50%, -50%);
+      }
+    </style>
+  </head>
+  <body>
+    <canvas id="canvas3d"></canvas>
+    <div id="cursor-follower"></div>
+
+    <script type="module">
+      import { Application } from "https://unpkg.com/@splinetool/runtime@1.0.49/build/runtime.js";
+
+      const canvas = document.getElementById("canvas3d");
+      const app = new Application(canvas);
+      app.load("https://prod.spline.design/kKv32Qfm1mwY0uJL/scene.splinecode");
+
+      const cursorFollower = document.getElementById("cursor-follower");
+
+      let targetX = 0;
+      let targetY = 0;
+      let currentX = window.innerWidth / 2;
+      let currentY = window.innerHeight / 2;
+
+      window.addEventListener("mousemove", (e) => {
+        targetX = e.clientX;
+        targetY = e.clientY;
+      });
+
+      function animate() {
+        currentX += (targetX - currentX) * 0.1;
+        currentY += (targetY - currentY) * 0.1;
+
+        cursorFollower.style.left = `${currentX}px`;
+        cursorFollower.style.top = `${currentY}px`;
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    </script>
+  </body>
+</html>
